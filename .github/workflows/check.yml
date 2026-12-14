@@ -36,6 +36,23 @@ jobs:
         run: npx --yes @devcontainers/cli@0.92.0 up --workspace-folder .
       - name: Verify the provisioned workspace
         run: npx --yes @devcontainers/cli@0.92.0 exec --workspace-folder . npm run check
+  debugging-lab:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Prepare the pinned debugging workspace
+        run: npm run lab:debug -- "$RUNNER_TEMP/academy-w7p2"
+      - name: Verify the lab container and preserve its exercise files
+        run: |
+          workspace="$RUNNER_TEMP/academy-w7p2"
+          npx --yes @devcontainers/cli@0.92.0 up --workspace-folder "$workspace"
+          npx --yes @devcontainers/cli@0.92.0 exec --workspace-folder "$workspace" npm run check
+          git -C "$workspace" diff --exit-code HEAD -- src contracts .env.example LAB-W6-2.md
   live-read:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
