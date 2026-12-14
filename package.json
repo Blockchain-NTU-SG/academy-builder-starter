@@ -21,7 +21,8 @@
     "check": "npm run compile && forge test && npm run build",
     "setup": "node scripts/setup.mjs",
     "doctor": "node scripts/doctor.mjs",
-    "lab:debug": "bash scripts/open-debug-lab.sh"
+    "lab:debug": "bash scripts/open-debug-lab.sh",
+    "lab:security": "forge test --match-path contracts/test/NoticeRegistry.t.sol"
   },
   "dependencies": {
     "react": "19.1.1",
