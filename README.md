@@ -159,11 +159,19 @@ the codespace from that branch. Its port should stay private.
 
 ### Open the W7P3 defensive security lab
 
-The lab comes with this Starter revision. Use a fresh clone of the Starter
-in a separate folder to keep your app and its changes available. Initialise
-the Foundry test library with `git submodule update --init --recursive` and
-use the pinned tools from step 2. Run `npm run lab:security` from the folder
-with `package.json`. You should see one passing test. It checks that a
+The lab comes with this Starter revision. In your terminal, move to the
+folder that contains your existing Builder project and open a fresh copy
+alongside it. If `academy-w7p3` already exists, choose a new folder name
+in both commands.
+
+```bash
+git clone --recurse-submodules https://github.com/Blockchain-NTU-SG/academy-builder-starter.git academy-w7p3
+cd academy-w7p3
+npm run lab:security
+```
+
+The clone command also downloads the pinned Foundry test library. Use the
+Node and Foundry versions from step 2. You should see one passing test. It checks that a
 reader can see the opening notice and that the registry records the
 designated editor.
 
@@ -173,6 +181,8 @@ exercise is in `contracts/src/NoticeRegistry.sol` and
 `contracts/test/NoticeRegistry.t.sol`. Foundry creates a fresh local test
 instance for each test. The lab command uses no wallet, RPC or deployment
 script.
+
+## Wallets and deployment credentials
 
 The browser wallet signs interactively for the frontend. `PRIVATE_KEY` is a separate input for the optional deployment script and should belong to a disposable Sepolia-only deployment account. Keep private keys, RPC credentials and recovery phrases out of frontend variables, commits, screenshots, recordings and AI prompts. Codespaces personal secrets can inject deployment-only values into the terminal. Anyone with access to a public frontend build can inspect its bundled configuration. Use only public values there.
 
