@@ -1,0 +1,16 @@
+{
+  "name": "Academy Builder Starter",
+  "image": "mcr.microsoft.com/devcontainers/base:1-bookworm",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22.18.0" }
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.foundry/bin"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Registry frontend", "onAutoForward": "notify" }
+  }
+}

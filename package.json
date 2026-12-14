@@ -18,12 +18,16 @@
     "typecheck": "tsc -b",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "npm run compile && forge test && npm run build"
+    "check": "npm run compile && forge test && npm run build",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "lab:debug": "bash scripts/open-debug-lab.sh",
+    "lab:security": "forge test --match-path contracts/test/NoticeRegistry.t.sol"
   },
   "dependencies": {
     "react": "19.1.1",
     "react-dom": "19.1.1",
-    "viem": "2.57.3"
+    "viem": "2.58.13"
   },
   "devDependencies": {
     "@types/node": "22.18.6",
@@ -32,7 +36,7 @@
     "@vitejs/plugin-react": "5.0.4",
     "tsx": "4.20.6",
     "typescript": "5.9.3",
-    "vite": "7.3.6"
+    "vite": "7.3.8"
   },
   "overrides": {
     "rollup": "4.63.6"
