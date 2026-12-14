@@ -20,7 +20,14 @@ Fork the starter into your personal GitHub account so you own the working reposi
 
 GitHub Free personal accounts currently include 120 core-hours and 15 GB-months of storage per month. A two-core codespace uses two core-hours per active hour. Check who pays in the creation dialog and check your own quota before starting. Stop the codespace when finished. Commit and push your work before deleting an unused codespace to stop future storage usage. Use local setup if you reach the included limit. [GitHub billing and allowances](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
 
-The container installs the pinned tools and dependencies. Open a new terminal and run `npm run doctor`, then start at step 3. For the frontend, use **Ports → Registry frontend → Open in Browser**. Keep the port private. Use a browser profile with your disposable Sepolia wallet for the W6P1 integration. If the forwarded app cannot access the extension, open the same branch locally and use the localhost URL. Hosted wallet acceptance is pending.
+When the editor opens, choose **Terminal → New Terminal** and run
+`npm run doctor`. It checks the workspace and prints a next step if a local
+tool is missing. Follow steps 3–5 below. In step 5, start Vite with
+`npm run dev` before opening **Ports → Registry frontend → Open in Browser**.
+Keep port 5173 private and open the app in a tab in the browser with your
+disposable Sepolia wallet. If the extension cannot connect to the forwarded
+site, open the same branch locally and use the address printed by Vite.
+Hosted wallet acceptance is pending.
 
 ## 2. Install the pinned tools locally
 
@@ -56,8 +63,6 @@ forge test
 
 All six tests should pass. They check initial state, per-account writes, the event, empty/overlong reverts, and owner-only clearing. Tests run locally; they do not spend Sepolia ETH.
 
-For a small first edit, change the visible heading in `src/App.tsx`, run the frontend in step 5, and confirm the new heading appears when you save. Run `git diff -- src/App.tsx` to see what changed. Save a Git snapshot with `git add src/App.tsx` and `git commit -m "Edit starter heading"`. Push from your own branch if you want a copy on GitHub.
-
 ## 4. Read a value from Sepolia
 
 ```bash
@@ -82,6 +87,15 @@ npm run dev
 ```
 
 Open the local URL printed by Vite (normally **http://127.0.0.1:5173**). Leave the command running; stop it with Ctrl+C.
+
+For a first edit, change the heading in `src/App.tsx` and save. Vite watches
+the file and refreshes your page. Once you see the new heading, press
+**Ctrl+C** in the Vite terminal to stop the server. In the terminal, run
+`git diff -- src/App.tsx` to see your edit, then save it with
+`git add src/App.tsx` and `git commit -m "Edit starter heading"`.
+Push the branch to your fork if you want to open it again from another
+workspace. If you are using Codespaces, stop the codespace in GitHub after
+saving and pushing your work. Stopping Vite leaves the codespace running.
 
 The page loads immediately and shows the shared contract metadata plus four TODO sections in `src/App.tsx`:
 
@@ -115,7 +129,33 @@ If a transaction was submitted but waiting timed out, run `npm run deploy` again
 
 ## Resume after a blocker
 
-Keep your existing branch. Save safe changes to Git, then clone a separate copy for recovery or a lab so unfinished work stays available. The starter baseline gives you a Registry contract, its ABI, local tests and a deployed read target. It can unblock script and frontend practice. It does not contain your custom contract or the W6 frontend implementation. Use the matching address and ABI from the same deployment, and return to your own branch to finish any outstanding evidence. For W7P2, the upstream debugging branch is still named `w6-2-broken-dapp` for compatibility. W7P3 has a separate legacy branch named `w6-3-security-lab`.
+Commit any safe work you want to keep and leave your learner branch available.
+
+**Entering W6 with a blocked W5 deployment.** Use a separate checkout of the
+compatible Starter revision. Its shared Registry address and matching ABI
+already work together. Practise reading and connecting an interface against
+that deployment. If a task asks you to demonstrate your own contract or
+deployment, return to your learner branch and collect that evidence when the
+blocker clears.
+
+**Entering W7 or W8 with an unfinished frontend.** Use the compatible Starter to
+run contract tests for W7P1 and practise a static build or preview for W8.
+W7P2 has a self-contained debugging lab. Resume from your own W6 commit when a
+task requires your working wallet flow, and collect any outstanding W6
+evidence separately. A successful practice run supports the activities it
+demonstrates.
+
+### Open the W7P2 debugging workspace
+
+From a clean checkout of the compatible Starter commit, run
+`npm run lab:debug -- ../academy-w7p2`. This creates a separate checkout of
+the pinned debugging lab, applies the Starter's environment files, and
+initialises its test library. Your current branch stays available. Enter the
+new folder and run `npm ci`, `npm run setup`, `npm run doctor`, then
+`npm run dev`. Follow the user reports in `LAB-W6-2.md`.
+For hosted practice, first commit the imported environment files in the lab
+checkout, add your own fork as its remote, push your lab branch, and launch
+the codespace from that branch. Its port should stay private.
 
 The browser wallet signs interactively for the frontend. `PRIVATE_KEY` is a separate input for the optional deployment script and should belong to a disposable Sepolia-only deployment account. Keep private keys, RPC credentials and recovery phrases out of frontend variables, commits, screenshots, recordings and AI prompts. Codespaces personal secrets can inject deployment-only values into the terminal. Anyone with access to a public frontend build can inspect its bundled configuration. Use only public values there.
 
