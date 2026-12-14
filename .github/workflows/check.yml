@@ -23,6 +23,19 @@ jobs:
       - run: npm run check
       - name: Verify generated ABI is committed
         run: git diff --exit-code -- shared/contract.ts
+  devcontainer:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Build and provision the starter container
+        run: npx --yes @devcontainers/cli@0.92.0 up --workspace-folder .
+      - name: Verify the provisioned workspace
+        run: npx --yes @devcontainers/cli@0.92.0 exec --workspace-folder . npm run check
   live-read:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
