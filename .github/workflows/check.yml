@@ -2,6 +2,7 @@ name: Starter checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -22,6 +23,16 @@ jobs:
       - run: npm run check
       - name: Verify generated ABI is committed
         run: git diff --exit-code -- shared/contract.ts
+  live-read:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - name: Read deployed Sepolia record (no private key)
         env:
           RPC_URL: https://ethereum-sepolia-rpc.publicnode.com

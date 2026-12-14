@@ -18,7 +18,9 @@
     "typecheck": "tsc -b",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "npm run compile && forge test && npm run build"
+    "check": "npm run compile && forge test && npm run build",
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs"
   },
   "dependencies": {
     "react": "19.1.1",

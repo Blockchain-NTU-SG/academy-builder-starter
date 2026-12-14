@@ -1,6 +1,6 @@
 # NTU Blockchain Builder Starter
 
-A small **Registry** built with Solidity + Foundry, TypeScript + viem, React + Vite, and Ethereum Sepolia. The frontend is intentionally unfinished so learners can implement W5.4 and W5.5.
+A small **Registry** built with Solidity + Foundry, TypeScript + viem, React + Vite, and Ethereum Sepolia. The frontend is intentionally unfinished so learners can implement W6P1 and W6P2.
 
 <!-- deployment:start -->
 **Ethereum Sepolia (11155111)** · Registry: [`0xf3eea9aa5a43846490a638f1b2bebb29ac2938b1`](https://sepolia.etherscan.io/address/0xf3eea9aa5a43846490a638f1b2bebb29ac2938b1)
@@ -8,7 +8,21 @@ A small **Registry** built with Solidity + Foundry, TypeScript + viem, React + V
 [Deployment transaction](https://sepolia.etherscan.io/tx/0xc825e4ce7ecd413817ae4e45c89de9f80d4f28e4b468efea5beb038ac8008cc3)
 <!-- deployment:end -->
 
-## 1. Install the pinned tools
+## 1. Choose your workspace
+
+### Local setup for macOS, Linux and Windows
+
+Install Git and use a terminal on macOS or Linux. On Windows, [install WSL 2](https://learn.microsoft.com/windows/wsl/install), open its Linux terminal, and keep the checkout in the Linux filesystem.
+
+### Codespaces preview
+
+Fork the starter into your personal GitHub account so you own the working repository. In the fork, choose **Code → Codespaces → Create codespace** on the compatible starter branch. The editor opens files in the remote workspace. Its terminal runs commands in that same folder. Git saves snapshots and GitHub hosts your fork. The running app opens separately from the editor.
+
+GitHub Free personal accounts currently include 120 core-hours and 15 GB-months of storage per month. A two-core codespace uses two core-hours per active hour. Check who pays in the creation dialog and check your own quota before starting. Stop the codespace when finished. Commit and push your work before deleting an unused codespace to stop future storage usage. Use local setup if you reach the included limit. [GitHub billing and allowances](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)
+
+The container installs the pinned tools and dependencies. Open a new terminal and run `npm run doctor`, then start at step 3. For the frontend, use **Ports → Registry frontend → Open in Browser**. Keep the port private. Use a browser profile with your disposable Sepolia wallet for the W6P1 integration. If the forwarded app cannot access the extension, open the same branch locally and use the localhost URL. Hosted wallet acceptance is pending.
+
+## 2. Install the pinned tools locally
 
 Use **Node 22.18.0** (npm 10.9.3), **Foundry 1.8.4**, and Git. Solidity **0.8.28** is pinned in `foundry.toml` and downloaded by Forge on first use.
 
@@ -16,14 +30,17 @@ Use **Node 22.18.0** (npm 10.9.3), **Foundry 1.8.4**, and Git. Solidity **0.8.28
 - [Foundry installation](https://getfoundry.sh/introduction/installation/), then `foundryup --install v1.8.4`.
 - Windows: use WSL2 for these terminal commands.
 
-## 2. Clone and install
+### Clone your working repository and install
 
 ```bash
-git clone --recurse-submodules https://github.com/Blockchain-NTU-SG/academy-builder-starter.git
+git clone --recurse-submodules <URL-of-your-fork>
 cd academy-builder-starter
 npm ci
-cp .env.example .env
+npm run setup
+npm run doctor
 ```
+
+Copy your HTTPS URL from the fork’s **Code** menu. Cloning copies the files, `npm ci` installs the locked packages, and `npm run setup` adds the default settings file only when it is absent. The doctor checks the tools, dependencies, and local tests and reports RPC problems separately.
 
 If you forgot `--recurse-submodules`, run `git submodule update --init --recursive`. The pinned submodule is the Foundry test library, forge-std v1.9.7.
 
@@ -38,6 +55,8 @@ forge test
 ```
 
 All six tests should pass. They check initial state, per-account writes, the event, empty/overlong reverts, and owner-only clearing. Tests run locally; they do not spend Sepolia ETH.
+
+For a small first edit, change the visible heading in `src/App.tsx`, run the frontend in step 5, and confirm the new heading appears when you save. Run `git diff -- src/App.tsx` to see what changed. Save a Git snapshot with `git add src/App.tsx` and `git commit -m "Edit starter heading"`. Push from your own branch if you want a copy on GitHub.
 
 ## 4. Read a value from Sepolia
 
@@ -66,10 +85,10 @@ Open the local URL printed by Vite (normally **http://127.0.0.1:5173**). Leave t
 
 The page loads immediately and shows the shared contract metadata plus four TODO sections in `src/App.tsx`:
 
-1. **Account/network** — connect an account and show/check its network (W5.4).
-2. **One read** — read and display a Registry record (W5.4).
-3. **One write** — submit `setRecord` and show pending/success/error (W5.4).
-4. **Events list** — retrieve and display `RecordUpdated` logs (W5.5).
+1. **Account/network** — connect an account and show/check its network (W6P1).
+2. **One read** — read and display a Registry record (W6P1).
+3. **One write** — submit `setRecord` and show pending/success/error (W6P1).
+4. **Events list** — retrieve and display `RecordUpdated` logs (W6P2).
 
 The disabled controls are placeholders, not broken features. No wallet is wired up and no read/write/event solution is included in the frontend. There is no wagmi, RainbowKit, Scaffold-ETH or UI library.
 
@@ -93,6 +112,12 @@ The deploy script checks chain ID 11155111, compiles with Foundry, sends the dep
 - The address and transaction link at the top of this README.
 
 If a transaction was submitted but waiting timed out, run `npm run deploy` again: it resumes the recorded transaction instead of immediately sending another. `.deployment-pending.json` is local and ignored. Commit the three public files when intentionally changing the shared deployment; never commit `.env`.
+
+## Resume after a blocker
+
+Keep your existing branch. Save safe changes to Git, then clone a separate copy for recovery or a lab so unfinished work stays available. The starter baseline gives you a Registry contract, its ABI, local tests and a deployed read target. It can unblock script and frontend practice. It does not contain your custom contract or the W6 frontend implementation. Use the matching address and ABI from the same deployment, and return to your own branch to finish any outstanding evidence. For W7P2, the upstream debugging branch is still named `w6-2-broken-dapp` for compatibility. W7P3 has a separate legacy branch named `w6-3-security-lab`.
+
+The browser wallet signs interactively for the frontend. `PRIVATE_KEY` is a separate input for the optional deployment script and should belong to a disposable Sepolia-only deployment account. Keep private keys, RPC credentials and recovery phrases out of frontend variables, commits, screenshots, recordings and AI prompts. Codespaces personal secrets can inject deployment-only values into the terminal. Anyone with access to a public frontend build can inspect its bundled configuration. Use only public values there.
 
 ## Small contract, shared configuration
 
