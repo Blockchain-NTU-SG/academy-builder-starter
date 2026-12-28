@@ -2,10 +2,10 @@ import { address, abi, chain } from '../shared/contract'
 import './App.css'
 
 function App() {
-  // W5.4 TODO: account/network — request a wallet account and check its chain.
-  // W5.4 TODO: read — use viem with the shared address, chain and ABI.
-  // W5.4 TODO: write — set your record; show pending, success and error states.
-  // W5.5 TODO: events — load RecordUpdated logs and render the activity list.
+  // W6P1 TODO: account/network — request a wallet account and check its chain.
+  // W6P1 TODO: read — use viem with the shared address, chain and ABI.
+  // W6P1 TODO: write — set your record; show pending, success and error states.
+  // W6P2 TODO: events — load RecordUpdated logs and render the activity list.
   // Keep wallet and chain interactions as learner work; this page is a scaffold.
   return (
     <main>
@@ -13,7 +13,7 @@ function App() {
         <img src="/brand/blockchain-ntu-logo-dark.png" alt="Blockchain at NTU" width="72" height="72" />
         <div><p className="eyebrow">ACADEMY · BUILDER STARTER</p><h1>Hello from NTU Blockchain Builder Lab</h1></div>
       </header>
-      <p>A small Registry on {chain.name}. Build the four sections below in W5.4 and W5.5.</p>
+      <p>A small Registry on {chain.name}. Build the four sections below in W6P1 and W6P2.</p>
       <p className="address">Contract: {address ?? 'Deployment pending'}<br />Chain ID: {chain.id} · ABI loaded: {abi.length} entries</p>
       <section><h2>1. Account & network</h2><p>TODO: connect an account and show the selected network.</p><button disabled>Connect account (TODO)</button></section>
       <section><h2>2. Read a record</h2><p>TODO: read a record from the contract and display its value.</p><output>No value loaded yet.</output></section>
